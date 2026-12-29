@@ -51,8 +51,8 @@ php index.php
 === QUESTION 1: STUDENT RECORD ENCAPSULATION TEST ===
 
 1. Student Record Initialized:
- ID: 22494970
- Name: Michelle Dzidzor Borlor-Boatrie
+   ID: 22494970
+   Name: Michelle Dzidzor Borlor-Boatrie
 
 2. Adding Valid Scores:
    Add DCIT 201 (85.5): true
@@ -88,7 +88,24 @@ php index.php
 
 ### Question 2: Campus Shop Products – Inheritance
 
-*To be added upon completing Question 2.*
+```text
+=== QUESTION 2: CAMPUS SHOP PRODUCTS INHERITANCE TEST ===
+
+1. Initial Product Summaries:
+   Fresh Apple (FOOD-001) - GHS 5.00 (Expires: 2027-01-15)
+   Dell Laptop (ELEC-101) - GHS 4500.00 [Warranty: 24 months]
+   iPhone 15 (PHON-505) - GHS 8000.00 [Warranty: 12 months] {256GB Storage}
+
+2. Applying Discounts:
+   Apple after 10% discount: GHS 4.50
+   SmartPhone after 15% discount: GHS 6,800.00
+
+3. SmartPhone Specific Methods:
+   Formatted Name: IPHONE 15 (256GB)
+   Storage: 256 GB
+
+=== END OF QUESTION 2 TEST ===
+```
 
 ### Question 3: Checkout Payment Methods – Polymorphism
 
@@ -118,13 +135,19 @@ php index.php
 
 ### Question 2: Inheritance
 
-**1. Explain why `SmartPhone` can access `$this->name` but cannot access `$this->sku`.**
+**1. Explain why `SmartPhone` can use `$this->name` but not `$this->sku`.**
 
-*To be added upon completing Question 2.*
+- **`protected $name`:** Declaring `$name` as `protected` in `Product` makes it directly accessible to all child classes down the inheritance chain (`ElectronicItem` and `SmartPhone`).
+
+- **`private $sku`:** Declaring `$sku` as `private` restricts its direct visibility strictly to the base `Product` class. Subclasses like `SmartPhone` cannot access `$this->sku` directly and must call the public getter `$this->getSku()`.
 
 **2. Demonstrate an attempt to override `getSku()` and explain the resulting error.**
 
-*To be added upon completing Question 2.*
+- Attempting to override `getSku()` in `SmartPhone.php` results in the following PHP Fatal Error:
+
+  `Fatal error: Cannot override final method Product::getSku()`
+
+- **Explanation:** The `final` keyword prevents child classes from overriding a method. In e-commerce systems, SKUs serve as unique identifiers; restricting overriding ensures no subclass can alter how product SKUs are retrieved.
 
 ---
 
@@ -154,4 +177,4 @@ php index.php
 
 ## 6. AI Tool Usage Declaration
 
-I used AI tools (ChatGPT and Gemini
+I used AI tools (ChatGPT and Gemini) to assist with understanding Object-Oriented Programming concepts, debugging, and reviewing my implementation. The code was tested and reviewed to ensure that it meets the assignment requirements.
