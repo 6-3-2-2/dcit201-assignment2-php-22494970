@@ -124,7 +124,33 @@ Processing checkout for amount: GHS 200.00
 
 ### Question 4: Report Exporters – Abstraction
 
-*To be added upon completing Question 4.*
+```text
+=== QUESTION 4: REPORT EXPORTERS ABSTRACTION TEST ===
+
+Exporting to report.csv: SUCCESS
+Exporting to report.md: SUCCESS
+
+--- Generated File Contents ---
+
+=== report.csv ===
+# Report: DCIT 201 Student Performance Summary (Generated: 2026-12-29 00:47:33)
+Student ID,Name,Course,Score,Grade
+22494970,Michelle Borlor,DCIT 201,85.5,A
+22494971,Kofi Mensah,DCIT 201,76.0,B+
+22494972,Ama Osei,DCIT 201,91.0,A
+
+=== report.md ===
+# DCIT 201 Student Performance Summary
+_Generated on: 2026-12-29 00:47:33_
+
+| Student ID | Name | Course | Score | Grade |
+| --- | --- | --- | --- | --- |
+| 22494970 | Michelle Borlor | DCIT 201 | 85.5 | A |
+| 22494971 | Kofi Mensah | DCIT 201 | 76.0 | B+ |
+| 22494972 | Ama Osei | DCIT 201 | 91.0 | A |
+
+=== END OF QUESTION 4 TEST ===
+```
 
 ---
 
@@ -134,13 +160,10 @@ Processing checkout for amount: GHS 200.00
 
 **1. Explain the difference between `private` and `readonly`, and why `$studentId` is `public readonly` while `$scores` is `private`.**
 
-- **`private` (Access Control):** Controls where a property can be accessed. A private property can only be accessed directly from within the class in which it is declared. This prevents external code from accessing or modifying the property directly.
-
-- **`readonly` (Immutability Control):** Controls when a property can be modified. A readonly property can be initialized once and cannot be reassigned afterward.
-
-- **Why `$studentId` is `public readonly`:** The student ID needs to be accessible outside the class for identification purposes. Declaring it as `public` allows other parts of the program to read it directly using `$student->studentId`. The `readonly` modifier prevents it from being changed after initialization, protecting the student's identity.
-
-- **Why `$scores` is `private`:** The scores array contains academic records that must be protected from unauthorized direct modification. Keeping it private ensures that scores can only be added through the `addScore()` method, which validates course codes, checks that scores are between 0 and 100, and prevents duplicate course entries. This maintains data integrity and demonstrates encapsulation.
+- **`private`:** A private property can only be accessed directly within the class where it is declared. This prevents other parts of the program from changing it directly.
+- **`readonly`:** A readonly property can only be assigned a value once. After it has been initialized, its value cannot be changed.
+- **Why `$studentId` is `public readonly`:** The student ID needs to be accessible outside the class, so it is public. However, it should not be changed after it has been assigned, so it is also readonly.
+- **Why `$scores` is `private`:** The scores should not be changed directly from outside the class. Making the property private ensures that scores are added through the `addScore()` method, which checks that the scores are valid and that courses are not entered twice.
 
 ---
 
@@ -148,41 +171,45 @@ Processing checkout for amount: GHS 200.00
 
 **1. Explain why `SmartPhone` can use `$this->name` but not `$this->sku`.**
 
-- **`protected $name`:** Declaring `$name` as `protected` in `Product` makes it directly accessible to all child classes down the inheritance chain (`ElectronicItem` and `SmartPhone`).
-
-- **`private $sku`:** Declaring `$sku` as `private` restricts its direct visibility strictly to the base `Product` class. Subclasses like `SmartPhone` cannot access `$this->sku` directly and must call the public getter `$this->getSku()`.
+- **`protected $name`:** The `$name` property is protected in the `Product` class. This means that it can be accessed by the class itself and its child classes, including `ElectronicItem` and `SmartPhone`.
+- **`private $sku`:** The `$sku` property is private, so it can only be accessed directly within the `Product` class. The `SmartPhone` class cannot access it directly but can use the public `getSku()` method to retrieve its value.
 
 **2. Demonstrate an attempt to override `getSku()` and explain the resulting error.**
 
-- Attempting to override `getSku()` in `SmartPhone.php` results in the following PHP Fatal Error:
+Attempting to override `getSku()` in `SmartPhone.php` produces the following PHP Fatal Error:
 
-  `Fatal error: Cannot override final method Product::getSku()`
+```text
+Fatal error: Cannot override final method Product::getSku()
+```
 
-- **Explanation:** The `final` keyword prevents child classes from overriding a method. In e-commerce systems, SKUs serve as unique identifiers; restricting overriding ensures no subclass can alter how product SKUs are retrieved.
+**Explanation:** The `final` keyword prevents a method from being overridden by child classes. Since the SKU is used to identify a product, making `getSku()` final ensures that child classes cannot change how the SKU is retrieved.
 
 ---
 
 ### Question 3: Polymorphism
 
-**1. How does iterating over payment methods produce distinct behaviour without conditional checks (`if`/`switch`/`instanceof`)?**
+**1. How does iterating over payment methods produce different behaviours without using conditional statements such as `if`, `switch`, or `instanceof`?**
 
-- **Dynamic Method Dispatch:** Polymorphism allows child classes to override `calculateFee()` and `processPayment()`. When looping through an array of `PaymentMethod` references, the PHP runtime automatically invokes the specific implementation belonging to the underlying concrete object (e.g., `MobileMoney` or `CardPayment`). This eliminates the need for manual type checks (`if`/`switch`/`instanceof`).
+- **Dynamic Method Dispatch:** Each payment class has its own implementation of methods such as `calculateFee()` and `processPayment()`. When the program loops through the payment methods, PHP automatically calls the correct methods for each object. This allows each payment method to behave differently without using `if`, `switch`, or `instanceof` to check its type.
 
-**2. How can the system be extended to support new payment types (e.g., Gift Voucher)?**
+**2. How can the system be extended to support new payment types, such as Gift Voucher?**
 
-- **Open/Closed Principle:** To add a new payment method (like `GiftVoucherPayment`), you simply create a new class that extends `PaymentMethod` and implements its own `calculateFee()` and `processPayment()` methods. Existing checkout logic remains untouched and does not need to be modified.
+To add a new payment method, such as `GiftVoucherPayment`, I can create a new class that extends the `PaymentMethod` class. The new class will implement its own `calculateFee()` and `processPayment()` methods. The existing checkout code does not need to be changed because it can already work with different payment methods through polymorphism.
 
 ---
 
 ### Question 4: Abstraction
 
-**1. Explain why `export()` is declared as `final`, while `formatHeader()` and `formatRow()` are declared as `abstract`.**
+**1. Why is `export()` declared as `final`, while `formatHeader()` and `formatRow()` are declared as `abstract`?**
 
-*To be added upon completing Question 4.*
+- **`final export()`:** The `export()` method contains the main steps for exporting a report. Making it final prevents child classes from changing these steps.
+- **`abstract formatHeader()` and `formatRow()`:** These methods are declared abstract because different file formats need different ways of displaying headers and rows. Each child class, such as `CsvExporter` and `MarkdownExporter`, must provide its own implementation.
 
 **2. Compare the roles of an Interface, Abstract Class, and Trait in PHP.**
 
-*To be added upon completing Question 4.*
+- **Interface (`Exportable`):** An interface defines methods that a class must implement. In this case, it ensures that different report exporters have an `export()` method.
+- **Abstract Class (`ReportExporter`):** An abstract class provides shared properties and methods for its child classes. It also contains methods that child classes must implement.
+- **Trait (`Timestampable`):** A trait allows methods to be reused in different classes without having to write the same code again. In this assignment, it provides the `getFormattedTimestamp()` method.
 
 ---
 
