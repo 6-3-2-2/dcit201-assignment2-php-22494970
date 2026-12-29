@@ -47,7 +47,44 @@ php index.php
 
 ### Question 1: Student Academic Record – Encapsulation
 
-*To be added upon completing Question 1.*
+```text
+=== QUESTION 1: STUDENT RECORD ENCAPSULATION TEST ===
+
+1. Student Record Initialized:
+ ID: 22494970
+ Name: Michelle Dzidzor Borlor-Boatrie
+
+2. Adding Valid Scores:
+   Add DCIT 201 (85.5): true
+   Add DCIT 203 (76): true
+   Add DCIT 205 (64): true
+   Add MATH 223 (91): true
+
+3. Testing Rejection Rules:
+   Add score > 100 (DCIT 207, 105.0): false (Expected: false)
+   Add negative score (DCIT 207, -10.0): false (Expected: false)
+   Add duplicate course (DCIT 201): false (Expected: false)
+   Add bad code format ('dcit201'): false (Expected: false)
+
+4. Record Summary & Grades:
+   Total Courses Added: 4
+   Average Score: 79.13
+   Grade for DCIT 201: A
+   Grade for DCIT 203: B+
+   Grade for DCIT 205: C
+   Grade for Unadded Course (DCIT 209): N/A
+
+   Testing Valid Name Update:
+   Updated Name: Michelle Dzidzor
+
+5. Testing Exception & Error Boundary Violations:
+   Caught expected exception (Empty Name): Student name cannot be empty.
+   Caught expected exception (Invalid ID): Student ID must be exactly 8 digits.
+   Caught expected error (Private $scores access): Cannot access private property StudentRecord::$scores
+   Caught expected error (Readonly $studentId modification): Cannot modify readonly property StudentRecord::$studentId
+
+=== END OF QUESTION 1 TEST ===
+```
 
 ### Question 2: Campus Shop Products – Inheritance
 
@@ -69,7 +106,13 @@ php index.php
 
 **1. Explain the difference between `private` and `readonly`, and why `$studentId` is `public readonly` while `$scores` is `private`.**
 
-*To be added upon completing Question 1.*
+- **`private` (Access Control):** Controls where a property can be accessed. A private property can only be accessed directly from within the class in which it is declared. This prevents external code from accessing or modifying the property directly.
+
+- **`readonly` (Immutability Control):** Controls when a property can be modified. A readonly property can be initialized once and cannot be reassigned afterward.
+
+- **Why `$studentId` is `public readonly`:** The student ID needs to be accessible outside the class for identification purposes. Declaring it as `public` allows other parts of the program to read it directly using `$student->studentId`. The `readonly` modifier prevents it from being changed after initialization, protecting the student's identity.
+
+- **Why `$scores` is `private`:** The scores array contains academic records that must be protected from unauthorized direct modification. Keeping it private ensures that scores can only be added through the `addScore()` method, which validates course codes, checks that scores are between 0 and 100, and prevents duplicate course entries. This maintains data integrity and demonstrates encapsulation.
 
 ---
 
@@ -111,6 +154,4 @@ php index.php
 
 ## 6. AI Tool Usage Declaration
 
-I used AI tools (ChatGPT and Gemini Notebook) to clarify PHP 8 Object-Oriented Programming concepts, including constructor property promotion, strict typing, match expressions, traits, and interface segregation. I also used these tools to understand execution errors and assist with formatting technical documentation.
-
-All PHP source code and test suites were written and executed by me.
+I used AI tools (ChatGPT and Gemini
