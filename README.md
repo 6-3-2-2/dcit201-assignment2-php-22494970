@@ -109,7 +109,18 @@ php index.php
 
 ### Question 3: Checkout Payment Methods – Polymorphism
 
-*To be added upon completing Question 3.*
+```text
+=== QUESTION 3: CHECKOUT PAYMENT METHODS POLYMORPHISM TEST ===
+
+Processing checkout for amount: GHS 200.00
+
+[MoMo - MTN MoMo] Processed GHS 200.00 (Fee: GHS 2.00, Total: GHS 202.00) for Michelle Borlor (0241234567)
+[Card] Processed GHS 200.00 (Fee: GHS 5.00, Total: GHS 205.00) for Kofi Mensah (**** **** **** 4444)
+[Cash] Processed GHS 200.00 (Fee: GHS 0.00, Total: GHS 200.00) for Ama Osei
+[Bank Transfer - GCB Bank] Processed GHS 200.00 (Fee: GHS 5.00, Total: GHS 205.00) for Kwame Appiah (10111222333)
+
+=== END OF QUESTION 3 TEST ===
+```
 
 ### Question 4: Report Exporters – Abstraction
 
@@ -153,13 +164,13 @@ php index.php
 
 ### Question 3: Polymorphism
 
-**1. Explain how `checkout()` produces different behaviours without using conditional statements such as `if`, `switch`, or `instanceof`.**
+**1. How does iterating over payment methods produce distinct behaviour without conditional checks (`if`/`switch`/`instanceof`)?**
 
-*To be added upon completing Question 3.*
+- **Dynamic Method Dispatch:** Polymorphism allows child classes to override `calculateFee()` and `processPayment()`. When looping through an array of `PaymentMethod` references, the PHP runtime automatically invokes the specific implementation belonging to the underlying concrete object (e.g., `MobileMoney` or `CardPayment`). This eliminates the need for manual type checks (`if`/`switch`/`instanceof`).
 
-**2. Explain how the system can be extended to support new payment methods, such as Gift Voucher.**
+**2. How can the system be extended to support new payment types (e.g., Gift Voucher)?**
 
-*To be added upon completing Question 3.*
+- **Open/Closed Principle:** To add a new payment method (like `GiftVoucherPayment`), you simply create a new class that extends `PaymentMethod` and implements its own `calculateFee()` and `processPayment()` methods. Existing checkout logic remains untouched and does not need to be modified.
 
 ---
 
